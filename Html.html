@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Preview</title>
+    <style>
+        #image {
+            width: 500px;
+            height: 300px;
+            border: 2px solid black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;   /* prevents image overflow */
+            position: relative;
+        }
+
+        #image span {
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        #preview {
+            max-width: 100%;
+            max-height: 100%;
+            display: none;   /* hidden until hover */
+        }
+
+        img.preview {
+            width: 100px;
+            margin: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="image">
+        <span>Hover over an image below to display here.</span>
+        <img id="preview" src="" alt="" />
+    </div>
+
+    <div>
+        <img class="preview" src="product1.avif" alt="Beautiful Wall Clock"
+             onmouseover="upDate(this)" onmouseout="undo()">
+        <img class="preview" src="product2.jpg" alt="Wooden Cutting Board"
+             onmouseover="upDate(this)" onmouseout="undo()">
+        <img class="preview" src="product3.jpeg" alt="Bedside Table"
+             onmouseover="upDate(this)" onmouseout="undo()">
+    </div>
+
+    <script src="scrip.js"></script>
+</body>
+</html>
